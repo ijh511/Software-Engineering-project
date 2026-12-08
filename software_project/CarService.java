@@ -134,5 +134,9 @@ public class CarService {
         System.out.println("대여 가능 차량: " + available + "대");
         System.out.println("대여 중인 차량: " + rented + "대");
     }
+    
+    public ArrayList<Car> getCars() {
+        return new ArrayList<>(cars);
+    }
 
 }

@@ -81,4 +81,7 @@ public class RentalService {
             rental.printInfo();
         }
     }
+    public ArrayList<Rental> getRentals() {
+        return new ArrayList<>(rentals);
+    }
 }
