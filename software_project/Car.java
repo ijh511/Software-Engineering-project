@@ -88,6 +88,37 @@ public class Car {
             + "/" + totalQuantity
         );
     }
+
+    // 차량 재고 추가
+    public boolean addStock(int quantity) {
+        if (quantity <= 0 ||
+            quantity > Integer.MAX_VALUE - totalQuantity) {
+            return false;
+        }
+
+        totalQuantity += quantity;
+        availableQuantity += quantity;
+
+        return true;
+    }
+
+    // 차량 재고 감소
+    public boolean removeStock(int quantity) {
+        if (quantity <= 0 || quantity > availableQuantity) {
+            return false;
+        }
+
+        totalQuantity -= quantity;
+        availableQuantity -= quantity;
+
+        return true;
+    }
+
+    // 현재 대여 중인 차량 수
+    public int getRentedQuantity() {
+        return totalQuantity - availableQuantity;
+    }
+
 }
 
 

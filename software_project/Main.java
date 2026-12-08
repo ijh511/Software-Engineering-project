@@ -13,14 +13,17 @@ public class Main {
         RentalService rentalService =
                 new RentalService(carService);
 
+        AdminMenu adminMenu = new AdminMenu(carService, sc);
+        
         while (true) {
 
-            System.out.println("\n=== 렌터카 관리 시스템 ===");
-            System.out.println("1. 차량 목록 조회");
-            System.out.println("2. 차량 렌트");
-            System.out.println("3. 차량 반납 및 결제");
-            System.out.println("4. 대여 기록 조회");
-            System.out.println("0. 프로그램 종료");
+        	System.out.println("\n=== 렌터카 관리 시스템 ===");
+        	System.out.println("1. 차량 목록 조회");
+        	System.out.println("2. 차량 렌트");
+        	System.out.println("3. 차량 반납 및 결제");
+        	System.out.println("4. 대여 기록 조회");
+        	System.out.println("5. 관리자 메뉴");
+        	System.out.println("0. 프로그램 종료");
 
             int menu = readInt(sc, "메뉴 선택: ");
 
@@ -127,7 +130,9 @@ public class Main {
                 case 4:
                     rentalService.showRentals();
                     break;
-
+                case 5:
+                    adminMenu.showMenu();
+                    break;    	
                 case 0:
                     System.out.println("프로그램을 종료합니다.");
                     sc.close();
